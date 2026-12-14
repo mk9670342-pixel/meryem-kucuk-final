@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilden Dile Türk Masalları</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Plotly: "Masalların Dili" bölümündeki etkileşimli grafik için (internetten yüklenir) -->
+    <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" defer></script>
+    <!-- Colab'da üretilen analiz verisi: anahtar kelimeler, okuma süresi, kelime bulutu dosyası -->
+    <script src="grafikler/analiz-verisi.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header id="anasayfa">
+        <div class="suslu">✦ ✦ ✦</div>
+        <h1>Dilden Dile Türk Masalları</h1>
+        <p>Anadolu ve Türk Coğrafyasından Seçme 8 Geleneksel Anlatı</p>
+    </header>
+
+    <nav>
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hakkinda">Proje Hakkında</a>
+        <a href="#masallar">Masallar</a>
+        <a href="#masallarin-dili">Masalların Dili</a>
+    </nav>
+
+    <section class="hakkinda" id="hakkinda">
+        <h2 class="bolum-baslik">Masallar Dilden Dile</h2>
+        <p>
+            Masallar, yüzyıllar boyunca ninelerin, dedelerin dilinden çocukların kulağına
+            taşınmış; akıl, emek, iyilik ve sevgi gibi değerleri nesilden nesile aktarmıştır.
+            Bu projede Anadolu ve Türk coğrafyasından sekiz geleneksel anlatıyı bir araya getirdik.
+        </p>
+        <p>
+            Masalları <b>Python ile inceleyip</b> hangi değerleri anlattıklarını
+            <b>Masalların Dili</b> bölümünde gösterdik. Sitemizin adına yakışır biçimde de
+            her masalı tek tuşla <b>başka dillere çevirebilirsiniz</b>: masallarımız artık
+            gerçekten dilden dile dolaşıyor.
+        </p>
+    </section>
+
+    <main class="container" id="masallar">
+        <h2 class="bolum-baslik">Masallarımız</h2>
+        <!-- Kartlar script.js tarafından masallar listesinden otomatik oluşturulur -->
+        <div class="masal-grid" id="masalGrid"></div>
+    </main>
+
+    <!-- ===== MASALLARIN DİLİ: Google Colab analiz sonuçları ===== -->
+    <section class="dil-alani" id="masallarin-dili">
+        <div class="dil-ic">
+            <h2 class="bolum-baslik">Masalların Dili</h2>
+            <p class="dil-giris">
+                Sekiz masalımızı Google Colab'da Python ile kelime kelime inceledik.
+                Hangi kelimeler sık geçiyor, her masalı diğerlerinden ayıran kelimeler neler,
+                masallarımız en çok hangi değerleri öğütlüyor? İşte masallarımızın sayılarla hikâyesi.
+            </p>
+
+            <div class="sayi-satiri">
+                <div class="sayi-karti"><strong>8</strong><span>geleneksel anlatı</span></div>
+                <div class="sayi-karti"><strong>1663</strong><span>kelime</span></div>
+                <div class="sayi-karti"><strong>≈ 1 dk</strong><span>bir masalın ortalama okuma süresi</span></div>
+                <div class="sayi-karti"><strong>Emek</strong><span>en baskın tema</span></div>
+            </div>
+
+            <div class="grafik-grid">
+                <div class="grafik-karti genis">
+                    <h3>Bütün Masalların Kelime Bulutu</h3>
+                    <img src="grafikler/03_kelime_bulutu_genel.png" alt="Bütün masalların kelime bulutu">
+                    <p>Büyük yazılan kelimeler daha sık geçiyor. <b>Kız</b> ve <b>gün</b> en sık kelimeler;
+                        <b>Keloğlan, teyze, Aslı, Kerem, horoz</b> gibi karakter adları ise masallarımızın
+                        karakter odaklı olduğunu gösteriyor.</p>
+                </div>
+
+                <div class="grafik-karti genis">
+                    <h3>Tema Haritası: Hangi Masal Hangi Değeri Anlatıyor?</h3>
+                    <img src="grafikler/07_tema_haritasi.png" alt="Masalların temalara göre dağılımı">
+                    <p><b>Üç Haylaz</b> ve <b>Tembel Kız</b> emek masalları; <b>Kalyanam</b> ve
+                        <b>Keloğlan ile Yılan</b> iyilik anlatıyor. <b>Kerem ile Aslı</b> sevgi,
+                        <b>İbikli Horoz</b> ise akıl ve kurnazlık masalı.</p>
+                </div>
+
+                <div class="grafik-karti">
+                    <h3>En Sık Geçen Kelimeler</h3>
+                    <img src="grafikler/02_en_sik_kelimeler.png" alt="En sık geçen 15 kelime">
+                    <p><b>Kız</b> (12) ve <b>gün</b> (11) ilk sırada. "Gün" kelimesi masalların
+                        klasik "bir gün..." kalıbından geliyor.</p>
+                </div>
+
+                <div class="grafik-karti">
+                    <h3>Masalların Uzunluğu</h3>
+                    <img src="grafikler/01_masal_uzunluklari.png" alt="Masalların kelime sayıları">
+                    <p>Her çubuk, masalın sitedeki kart rengiyle çizildi. En uzunu <b>İbikli Horoz</b> (245 kelime).</p>
+                </div>
+
+                <div class="grafik-karti genis">
+                    <h3>Her Masalın Anahtar Kelimeleri</h3>
+                    <img src="grafikler/05_anahtar_kelimeler.png" alt="TF-IDF ile bulunan anahtar kelimeler">
+                    <p><b>TF-IDF</b> yöntemi, bir masalda sık geçen ama diğerlerinde az geçen kelimeleri bulur.
+                        Bu kelimeleri her masalın penceresinde de görebilirsiniz.</p>
+                </div>
+
+                <div class="grafik-karti genis">
+                    <h3>Masallar Birbirine Ne Kadar Benziyor?</h3>
+                    <img src="grafikler/06_benzerlik.png" alt="Masallar arası benzerlik tablosu">
+                    <p>En benzer çift <b>Tembel Kız ↔ Kabak Gelin</b>: ikisinde de bir kız, yaşlı bir
+                        kadın ve ev işleri var.</p>
+                </div>
+
+                <div class="grafik-karti genis">
+                    <h3>Temaları Keşfedin (etkileşimli)</h3>
+                    <div id="temaGrafik" class="plotly-alani"></div>
+                    <p>Farenizi çubukların üzerine getirin. Alttaki listeden bir temaya tıklayarak onu gizleyebilir,
+                        tekrar tıklayarak geri getirebilirsiniz.</p>
+                </div>
+            </div>
+
+            <p class="colab-notu">Bu bölümdeki tüm grafikler Google Colab'da Python (Pandas, NLTK, Matplotlib, Seaborn, WordCloud, Plotly) ile üretilmiştir.</p>
+        </div>
+    </section>
+
+    <!-- ===== MASAL PENCERESİ ===== -->
+    <div class="modal-bg" id="masalModal" aria-hidden="true">
+        <div class="modal-icerik" id="modalIcerik" role="dialog" aria-modal="true" aria-labelledby="modalBaslik">
+            <button class="kapat-btn" id="kapatBtn" aria-label="Masalı kapat">&times;</button>
+
+            <div class="modal-ust">
+                <div class="kart-ikon" id="modalIkon"></div>
+                <div>
+                    <span class="tur-rozet" id="modalTur"></span>
+                    <h2 class="modal-baslik" id="modalBaslik">Masal Başlığı</h2>
+                </div>
+            </div>
+            <div class="modal-bilgi" id="modalBilgi"></div>
+            <div class="anahtar-kelimeler" id="anahtarKelimeler"></div>
+            <hr class="modal-cizgi">
+            <div class="modal-metin" id="modalMetin"></div>
+
+            <!-- Colab'da üretilen kelime bulutu -->
+            <div class="ek-kutu" id="bulutKutusu">
+                <h3>Bu Masalın Kelime Bulutu</h3>
+                <img class="bulut" id="modalBulut" alt="">
+            </div>
+
+            <!-- Çeviri API (MyMemory) -->
+            <div class="ek-kutu">
+                <h3>🌍 Masalı Başka Dilde Oku</h3>
+                <p class="kucuk-not">Masallar dilden dile dolaşır! Bir dil seçin, masal sizin için çevrilsin.</p>
+                <div class="ceviri-kontrol">
+                    <select id="dilSecimi" aria-label="Çeviri dili">
+                        <option value="en">🇬🇧 İngilizce</option>
+                        <option value="de">🇩🇪 Almanca</option>
+                        <option value="fr">🇫🇷 Fransızca</option>
+                        <option value="es">🇪🇸 İspanyolca</option>
+                        <option value="az">🇦🇿 Azerbaycan Türkçesi</option>
+                        <option value="ar">🇸🇦 Arapça</option>
+                        <option value="ru">🇷🇺 Rusça</option>
+                        <option value="ja">🇯🇵 Japonca</option>
+                    </select>
+                    <button class="ceviri-btn" id="ceviriBtn" type="button">Çevir</button>
+                </div>
+                <div id="ceviriAlani"></div>
+            </div>
+
+            <div class="modal-alt">
+                <button id="oncekiBtn" type="button">← Önceki Masal</button>
+                <span id="masalSayaci"></span>
+                <button id="sonrakiBtn" type="button">Sonraki Masal →</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Dilden Dile Türk Masalları — Programlamaya Giriş Projesi — Görsel İletişim Tasarımı</p>
+    </footer>
+
+</body>
+</html>
